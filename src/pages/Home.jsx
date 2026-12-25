@@ -1,18 +1,9 @@
 import { Link } from 'react-router-dom'
 import Eyebrow from '../components/Eyebrow.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
-import { CLINIC, SERVICES, SERVICE_TAGS, TESTIMONIALS } from '../data.js'
-import logo from '../assets/logo.png'
-import heroSmile from '../assets/hero-smile.jpg'
-import clinic1 from '../assets/clinic-1.jpg'
-import clinic2 from '../assets/clinic-2.jpg'
-import clinic3 from '../assets/clinic-3.jpg'
-import clinic4 from '../assets/clinic-4.jpg'
-import clinic5 from '../assets/clinic-5.jpg'
-import clinic6 from '../assets/clinic-6.jpg'
-import doctor from '../assets/doctor.jpg'
-
-const CLINIC_PHOTOS = [clinic1, clinic2, clinic3, clinic4, clinic5, clinic6]
+import Photo from '../components/Photo.jsx'
+import { CLINIC, CLINIC_PHOTOS, DOCTOR_PHOTO, HERO_PHOTO, SERVICES, TESTIMONIALS } from '../data.js'
+import logo from '../assets/logo.webp'
 
 const HIGHLIGHTS = [
   'Comprehensive Services',
@@ -45,7 +36,7 @@ export default function Home() {
           <div className="md:pl-6">
             <p className="text-lg leading-relaxed text-muted-foreground max-w-md">
               Led by {CLINIC.doctors}, we combine years of expertise with advanced technology to deliver
-              gentle, lasting results for your smile in Jaipur.
+              gentle, lasting results for your smile in C-Scheme, Jaipur.
             </p>
             <Link
               to="/contact-us"
@@ -62,13 +53,14 @@ export default function Home() {
               We provide personalized dental care, tailored just for you.
             </h2>
             <div className="mt-8 flex flex-wrap gap-3">
-              {SERVICE_TAGS.map((t) => (
-                <span
-                  key={t}
+              {SERVICES.slice(0, 8).map((s) => (
+                <Link
+                  key={s.slug}
+                  to={`/services/${s.slug}`}
                   className="rounded-full border border-gold/60 text-foreground/80 px-5 py-2 text-sm bg-background/60"
                 >
-                  {t}
-                </span>
+                  {s.title}
+                </Link>
               ))}
             </div>
             <p className="mt-10 max-w-xl text-muted-foreground leading-relaxed">
@@ -79,11 +71,11 @@ export default function Home() {
           </div>
 
           <div className="relative rounded-3xl overflow-hidden bg-secondary min-h-[440px]">
-            <img src={heroSmile} alt="Personalized dental care" className="absolute inset-0 h-full w-full object-cover" />
+            <Photo {...HERO_PHOTO} priority sizes="(min-width: 1024px) 40vw, 100vw" className="absolute inset-0 h-full w-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-t from-primary/70 via-primary/10 to-transparent" />
             <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-primary-foreground">
               <p className="font-serif text-2xl">Services</p>
-              <img src={logo} alt="" className="h-10 w-10 rounded-full" />
+              <img src={logo} alt="" width="40" height="40" className="h-10 w-10 rounded-full" />
             </div>
             <p className="absolute bottom-6 left-6 right-16 text-primary-foreground text-sm leading-relaxed">
               At Dentistry by Divya, every smile deserves precision, comfort, and elegance.
@@ -136,9 +128,9 @@ export default function Home() {
         {/* Infinite photo marquee: list is doubled so the -50% translate loops seamlessly */}
         <div className="mt-16 -mx-6 md:-mx-10 overflow-hidden">
           <div className="flex gap-4 animate-marquee w-max">
-            {[...CLINIC_PHOTOS, ...CLINIC_PHOTOS].map((src, i) => (
+            {[...CLINIC_PHOTOS, ...CLINIC_PHOTOS].map((p, i) => (
               <div key={i} className="w-[320px] md:w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shrink-0">
-                <img src={src} alt="Clinic" loading="lazy" className="h-full w-full object-cover" />
+                <Photo name={p.name} alt={i < CLINIC_PHOTOS.length ? p.alt : ''} sizes="380px" className="h-full w-full object-cover" />
               </div>
             ))}
           </div>
@@ -160,7 +152,7 @@ export default function Home() {
         </div>
         <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {SERVICES.slice(0, 6).map((s) => (
-            <ServiceCard key={s.title} title={s.title} img={s.img} text={s.home} withLink />
+            <ServiceCard key={s.slug} slug={s.slug} title={s.title} text={s.home} withLink />
           ))}
         </div>
       </section>
@@ -170,14 +162,14 @@ export default function Home() {
         <div className="grid md:grid-cols-2 gap-14 items-center">
           <div className="order-2 md:order-1">
             <div className="rounded-3xl overflow-hidden bg-secondary">
-              <img src={doctor} alt={CLINIC.doctors} loading="lazy" className="w-full aspect-[3/4] object-cover" />
+              <Photo {...DOCTOR_PHOTO} className="w-full aspect-[3/4] object-cover" />
             </div>
             <div className="mt-4 flex items-center justify-between gap-4 rounded-full bg-cream border border-border/50 px-6 py-4">
               <div>
                 <p className="text-xs tracking-[0.3em] uppercase">Dr. Divya</p>
                 <p className="text-xs text-muted-foreground mt-1">FOUNDER · DENTISTRY BY DIVYA</p>
               </div>
-              <img src={logo} alt="" className="h-10 w-10 rounded-full" />
+              <img src={logo} alt="" width="40" height="40" className="h-10 w-10 rounded-full" />
             </div>
           </div>
           <div className="order-1 md:order-2">
@@ -240,7 +232,7 @@ export default function Home() {
             </ul>
           </div>
           <div className="relative rounded-3xl overflow-hidden aspect-[4/5]">
-            <img src={clinic3} alt="Dental clinic" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+            <Photo {...CLINIC_PHOTOS[2]} className="absolute inset-0 h-full w-full object-cover" />
           </div>
         </div>
       </section>
@@ -252,7 +244,7 @@ export default function Home() {
             ✆
           </div>
           <div>
-            <h3 className="font-serif text-3xl md:text-4xl">Schedule your visit with us today!</h3>
+            <h2 className="font-serif text-3xl md:text-4xl">Schedule your visit with us today!</h2>
             <p className="mt-2 text-muted-foreground max-w-xl">
               Our dedicated team at Dentistry by Divya is here to provide you with expert dental care in a
               comfortable and welcoming environment.

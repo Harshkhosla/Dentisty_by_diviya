@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.webp'
 import { CLINIC } from '../data.js'
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container-x py-16 grid gap-10 md:grid-cols-4">
         <div className="md:col-span-2">
           <div className="flex items-center gap-3">
-            <img src={logo} alt={CLINIC.name} className="h-14 w-14 rounded-full object-cover ring-1 ring-gold/40" />
+            <img src={logo} alt="Dentistry by Divya logo" width="56" height="56" className="h-14 w-14 rounded-full object-cover ring-1 ring-gold/40" />
             <div>
               <p className="font-serif text-2xl">{CLINIC.name}</p>
               <p className="text-xs tracking-[0.3em] uppercase opacity-70">Dental Care · Jaipur</p>
@@ -39,7 +39,7 @@ export default function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-x py-6 flex flex-wrap gap-2 justify-between text-xs opacity-60">
-          <p>© {new Date().getFullYear()} {CLINIC.name}. All rights reserved.</p>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {CLINIC.name}. All rights reserved.</p>
           <p>{CLINIC.hours}</p>
         </div>
       </div>
