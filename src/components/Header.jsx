@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import logo from '../assets/logo.png'
+import logo from '../assets/logo.webp'
 
 const NAV = [
   { to: '/', label: 'Home' },
@@ -27,7 +27,9 @@ export default function Header() {
         <Link to="/" className="flex items-center gap-3">
           <img
             src={logo}
-            alt="Dentistry by Divya"
+            alt="Dentistry by Divya logo"
+            width="48"
+            height="48"
             className="h-12 w-12 rounded-full object-cover ring-1 ring-gold/40"
           />
           <span className="font-serif text-lg leading-tight">

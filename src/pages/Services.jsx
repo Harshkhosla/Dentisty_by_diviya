@@ -18,9 +18,10 @@ export default function Services() {
         </p>
       </section>
 
+      <h2 className="sr-only">All dental treatments</h2>
       <section className="container-x pb-24 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {SERVICES.map((s) => (
-          <ServiceCard key={s.title} title={s.title} img={s.img} text={s.short} />
+          <ServiceCard key={s.slug} slug={s.slug} title={s.title} text={s.short} />
         ))}
       </section>
 

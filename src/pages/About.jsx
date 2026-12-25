@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom'
 import Eyebrow from '../components/Eyebrow.jsx'
-import { CLINIC } from '../data.js'
-import clinic1 from '../assets/clinic-1.jpg'
-import clinic4 from '../assets/clinic-4.jpg'
-import doctor from '../assets/doctor.jpg'
+import Photo from '../components/Photo.jsx'
+import { CLINIC, CLINIC_PHOTOS, DOCTOR_PHOTO } from '../data.js'
 
 const PILLARS = [
   {
@@ -32,8 +30,8 @@ export default function About() {
       </section>
 
       <section className="container-x pb-20 grid md:grid-cols-2 gap-6">
-        <img src={clinic1} alt="Clinic interior" loading="lazy" className="rounded-3xl aspect-[4/5] object-cover w-full" />
-        <img src={clinic4} alt="Reception" loading="lazy" className="rounded-3xl aspect-[4/5] object-cover w-full" />
+        <Photo {...CLINIC_PHOTOS[0]} className="rounded-3xl aspect-[4/5] object-cover w-full" />
+        <Photo {...CLINIC_PHOTOS[3]} className="rounded-3xl aspect-[4/5] object-cover w-full" />
       </section>
 
       <section className="container-x pb-20 grid md:grid-cols-2 gap-14 items-start">
@@ -66,7 +64,7 @@ export default function About() {
       </section>
 
       <section className="container-x grid md:grid-cols-2 gap-14 items-center">
-        <img src={doctor} alt={CLINIC.doctors} loading="lazy" className="rounded-3xl aspect-[3/4] object-cover w-full" />
+        <Photo {...DOCTOR_PHOTO} className="rounded-3xl aspect-[3/4] object-cover w-full" />
         <div>
           <Eyebrow>Meet the Smile Curator</Eyebrow>
           <h2 className="font-serif text-4xl md:text-5xl mt-3 leading-[1.05]">
